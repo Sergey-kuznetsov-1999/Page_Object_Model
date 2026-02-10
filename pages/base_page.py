@@ -3,7 +3,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver import ActionChains
 
 
-
 class BasePage:
     base_url = 'http://testshop.qa-practice.com'
     page_url = None
@@ -27,3 +26,6 @@ class BasePage:
     def hover(self, locator):
         element = self.find_wait(locator)
         ActionChains(self.driver).move_to_element(element).perform()
+
+    def current_urls(self, page_url: str):
+        assert self.driver.current_url == f"{self.base_url}{page_url}"

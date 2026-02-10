@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
+
 class ItemPage(BasePage):
     page_url = '/shop/category/desks-1'
     ti_list = (By.XPATH, '//*[@title="List"]')
@@ -16,7 +17,6 @@ class ItemPage(BasePage):
     value_2 = (By.XPATH, '//*[@data-value_id="4"]')
     error_text = (By.XPATH, '//*[@class="css_not_available_msg alert alert-warning"]')
     add_cart_but = (By.XPATH, '//*[@class="btn btn-link float_left js_add_cart_json"]')
-
 
     def titl_list(self):
         self.click(self.ti_list)
@@ -53,3 +53,10 @@ class ItemPage(BasePage):
 
     def add_cart(self):
         self.click(self.add_cart_but)
+
+    def should_item_in_cart(self):
+        assert self.order1() is not None
+        assert self.counter() is not None
+
+    def checker_error(self):
+        assert self.error_texts() == 'This combination does not exist.'

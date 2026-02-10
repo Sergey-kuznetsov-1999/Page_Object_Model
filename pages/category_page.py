@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
+
 class CotegPage(BasePage):
     page_url = '/shop/furn-9999-office-design-software-7?category=9'
 
@@ -16,7 +17,6 @@ class CotegPage(BasePage):
     cont = (By.XPATH, '//*[@class="container oe_website_sale pt-2"]')
     prod = (By.XPATH, '(//*[@class="oe_product"])[3]')
 
-
     def card1(self):
         self.find_wait(self.card)
         self.click(self.el_card)
@@ -26,13 +26,13 @@ class CotegPage(BasePage):
         self.click(self.cl_alert)
 
     def add_item_check(self):
-        return self.find_wait(self.add_item)
+        assert self.find_wait(self.add_item)
 
     def remove_button(self):
         self.click(self.remove)
 
     def empty_cart(self):
-        return self.find_wait(self.empty).text
+        assert self.find_wait(self.empty).text == 'Your cart is empty!'
 
     def search_field(self, text):
         field = self.find_wait(self.search)
@@ -44,3 +44,6 @@ class CotegPage(BasePage):
     def product(self):
         con = self.find_wait(self.cont)
         con.find_element(*self.prod).click()
+
+    def url_checker(self, text):
+        assert text in self.driver.current_url
