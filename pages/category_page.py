@@ -5,45 +5,45 @@ from pages.base_page import BasePage
 class CotegPage(BasePage):
     page_url = '/shop/furn-9999-office-design-software-7?category=9'
 
-    card = (By.XPATH, '//*[@class="col-lg-6 mt-md-4"]')
-    el_card = (By.XPATH, '//*[@id="add_to_cart"]')
+    card_tab = (By.XPATH, '//*[@class="col-lg-6 mt-md-4"]')
+    add_to_cart_button = (By.XPATH, '//*[@id="add_to_cart"]')
     alert = (By.XPATH, '//*[@role="alert"]')
-    cl_alert = (By.XPATH, '//*[@class="w-100 btn btn-primary"]')
-    add_item = (By.XPATH, '//*[@id="cart_products"]')
-    remove = (By.XPATH, '//*[@title="Remove from cart"]')
-    empty = (By.CSS_SELECTOR, '.js_cart_lines.alert-info')
-    search = (By.XPATH, '//*[@data-search-type="products"]')
-    sear_butt = (By.XPATH, '//*[@class="btn oe_search_button btn btn-light"]')
-    cont = (By.XPATH, '//*[@class="container oe_website_sale pt-2"]')
-    prod = (By.XPATH, '(//*[@class="oe_product"])[3]')
+    view_cart_button = (By.XPATH, '//*[@class="w-100 btn btn-primary"]')
+    added_item = (By.XPATH, '//*[@id="cart_products"]')
+    remove_button = (By.XPATH, '//*[@title="Remove from cart"]')
+    empty_cart = (By.CSS_SELECTOR, '.js_cart_lines.alert-info')
+    search_field = (By.XPATH, '//*[@data-search-type="products"]')
+    search_button = (By.XPATH, '//*[@class="btn oe_search_button btn btn-light"]')
+    new_page = (By.XPATH, '//*[@class="container oe_website_sale pt-2"]')
+    three_element = (By.XPATH, '(//*[@class="oe_product"])[3]')
 
-    def card1(self):
-        self.find_wait(self.card)
-        self.click(self.el_card)
+    def add_item_to_cart(self):
+        self.find_wait(self.card_tab)
+        self.click(self.add_to_cart_button)
 
-    def alert1(self):
+    def click_the_view_cart_button(self):
         self.find_wait(self.alert)
-        self.click(self.cl_alert)
+        self.click(self.view_cart_button)
 
-    def add_item_check(self):
-        assert self.find_wait(self.add_item)
+    def check_added_item(self):
+        assert self.find_wait(self.added_item)
 
-    def remove_button(self):
-        self.click(self.remove)
+    def click_remove_button(self):
+        self.click(self.remove_button)
 
-    def empty_cart(self):
-        assert self.find_wait(self.empty).text == 'Your cart is empty!'
+    def check_empty_cart(self, text):
+        assert self.find_wait(self.empty_cart).text == text
 
-    def search_field(self, text):
-        field = self.find_wait(self.search)
+    def enter_text_to_search_field(self, text):
+        field = self.find_wait(self.search_field)
         field.send_keys(text)
 
-    def search_button(self):
-        self.click(self.sear_butt)
+    def click_search_button(self):
+        self.click(self.search_button)
 
-    def product(self):
-        con = self.find_wait(self.cont)
-        con.find_element(*self.prod).click()
+    def select_third_element(self):
+        con = self.find_wait(self.new_page)
+        con.find_element(*self.three_element).click()
 
-    def url_checker(self, text):
+    def check_text_for_url(self, text):
         assert text in self.driver.current_url
